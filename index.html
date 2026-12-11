@@ -1,58 +1,37 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>臺北市道路剖面｜信義路・新生南路</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>臺北街道綠植與道路剖面調查｜信義路・新生南路</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--ink:#24312d;--muted:#68736e;--bg:#f4f6f1;--card:#fff;--green:#6d9877;--deep:#385c49;--road:#626a70;--walk:#e8dfcf;--line:#d9e1d8}
+:root{--ink:#24312d;--muted:#65716a;--bg:#f3f6f1;--card:#fff;--green:#5d8e68;--deep:#355a43;--road:#626a70;--walk:#e8dfcf;--line:#d9e1d8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif}
-header{padding:36px 5vw 25px;background:#e4ede3;border-bottom:1px solid var(--line)}.eyebrow{letter-spacing:.15em;color:var(--deep);font-size:12px;font-weight:700}h1{font-size:clamp(25px,4vw,42px);margin:8px 0}header p{color:#52645a;max-width:850px;line-height:1.8;margin:0}
-main{max-width:1200px;margin:28px auto;padding:0 18px}.section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:20px 0;box-shadow:0 5px 18px #263b2c08}.section h2{margin:0 0 5px;font-size:23px}.meta{color:var(--muted);font-size:14px;margin:0 0 20px}.diagram{overflow-x:auto;padding:8px 0}.diagram svg{display:block;min-width:850px;width:100%;height:auto}.note{font-size:13px;color:#68736e;background:#f4f7f2;border-radius:10px;padding:12px 15px;line-height:1.7}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:12px 0}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:14px;height:14px;border-radius:3px;display:inline-block}.sources{line-height:1.9;font-size:14px}.sources a{color:#315f4a}footer{padding:20px;text-align:center;color:#78827b;font-size:12px}
+header{padding:34px 5vw 26px;background:#e3eee1;border-bottom:1px solid var(--line)}.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--deep);font-weight:800}h1{font-size:clamp(25px,4vw,40px);margin:8px 0}header p{max-width:900px;line-height:1.8;color:#52645a;margin:0}
+main{max-width:1250px;margin:26px auto;padding:0 16px}.section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 5px 18px #263b2c08}.section h2{margin:0 0 5px;font-size:23px}.meta{color:var(--muted);font-size:14px;margin:0 0 17px}.map{height:390px;border-radius:13px;overflow:hidden;border:1px solid #d6e0d5}.mapnote,.note{font-size:13px;color:#68736e;background:#f4f7f2;border-radius:10px;padding:11px 14px;line-height:1.7;margin-top:12px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:12px 0}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:13px;height:13px;border-radius:3px;display:inline-block}.cutgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:16px}.cut{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;overflow:hidden}.cut h3{margin:0;font-size:17px}.cut p{font-size:12px;color:var(--muted);margin:4px 0 8px}.cut svg{width:100%;height:auto;display:block}.tag{display:inline-block;font-size:11px;padding:3px 7px;background:#e6f0e4;border-radius:6px;color:#41674a;margin-left:6px}.source a{color:#315f4a}.source{font-size:14px;line-height:1.9}footer{text-align:center;color:#78827b;padding:20px;font-size:12px}.leaflet-tooltip.cutlabel{background:#fff;border:2px solid #426f50;color:#23432d;font-weight:800;border-radius:7px;box-shadow:0 1px 6px #0002}
 </style></head><body>
-<header><div class="eyebrow">URBAN STREET SECTION STUDY · TAIPEI</div><h1>道路剖面圖｜信義路・新生南路</h1><p>以道路總寬、車道配置、人行空間與綠植帶為核心，整理成易讀的橫向道路剖面。圖面採比例示意；可確認的官方尺寸與示意配置分開註記，避免把推估誤當成核定工程圖。</p></header>
+<header><div class="eyebrow">URBAN GREENERY · ROAD CROSS-SECTION FIELD STUDY</div><h1>道路剖面 × 行道樹分布｜信義路・新生南路</h1><p>先以地圖定位整條道路，再沿路選取多個橫切位置（A–A′、B–B′、C–C′…），每個位置各畫道路剖面。剖面會特別加強樹冠、植栽帶、行道樹與人行道綠蔭的呈現。地圖上的切線位置為初步研究示意，尺寸與樹木數量待現地／官方資料確認。</p></header>
 <main>
-<section class="section"><h2>01｜信義路二段—信義路三段</h2><p class="meta">道路計畫寬度：40 m · 東西向主要道路 · 中央分隔型態參照周邊都市計畫資料</p>
-<div class="diagram"><svg viewBox="0 0 1000 330" role="img" aria-label="信義路道路橫剖面示意圖">
-<defs><pattern id="tree" width="38" height="36" patternUnits="userSpaceOnUse"><circle cx="19" cy="14" r="10" fill="#7da783"/><circle cx="13" cy="10" r="5" fill="#9cbea0"/></pattern></defs>
-<text x="500" y="25" text-anchor="middle" font-size="17" fill="#385c49" font-weight="700">總寬 40 m（道路寬度資料）</text>
-<line x1="70" y1="45" x2="930" y2="45" stroke="#45554b" stroke-width="1.5"/><path d="M70 45l8 -4v8z M930 45l-8 -4v8z" fill="#45554b"/>
-<g transform="translate(70,65)">
-<rect width="107.5" height="110" fill="#e8dfcf"/><rect x="107.5" width="301.5" height="110" fill="#626a70"/><rect x="409" width="43" height="110" fill="#6d9877"/><rect x="452" width="301.5" height="110" fill="#626a70"/><rect x="753.5" width="107.5" height="110" fill="#e8dfcf"/>
-<g stroke="#f6f5ee" stroke-width="2" stroke-dasharray="12 8"><line x1="208" y1="5" x2="208" y2="105"/><line x1="309" y1="5" x2="309" y2="105"/><line x1="553" y1="5" x2="553" y2="105"/><line x1="654" y1="5" x2="654" y2="105"/></g>
-<rect x="409" width="43" height="110" fill="url(#tree)"/>
-<g fill="#f3f3ec" font-size="13" text-anchor="middle"><text x="258" y="50">車行空間</text><text x="603" y="50">車行空間</text></g>
-<g fill="#4b574e" font-size="13" text-anchor="middle"><text x="53" y="50">人行道</text><text x="807" y="50">人行道</text></g>
-<g stroke="#344b3b" stroke-width="1.2"><line x1="0" y1="125" x2="107.5" y2="125"/><line x1="107.5" y1="125" x2="409" y2="125"/><line x1="409" y1="125" x2="452" y2="125"/><line x1="452" y1="125" x2="753.5" y2="125"/><line x1="753.5" y1="125" x2="861" y2="125"/></g>
-<g fill="#33433a" font-size="13" text-anchor="middle"><text x="53" y="147">5 m*</text><text x="258" y="147">14 m*</text><text x="430" y="147">2 m*</text><text x="603" y="147">14 m*</text><text x="807" y="147">5 m*</text></g>
-</g>
-<text x="500" y="242" text-anchor="middle" font-size="15" fill="#59665d">配置概念：人行道｜車道群｜中央綠植分隔帶｜車道群｜人行道</text>
-<text x="500" y="270" text-anchor="middle" font-size="13" fill="#7a827d">*此處將 40 m 拆分為示意尺寸，並非逐項官方測量值；實際車道與植栽帶寬需以工程斷面圖核對。</text>
-</svg></div>
-<div class="legend"><span><i class="swatch" style="background:#626a70"></i>車行空間</span><span><i class="swatch" style="background:#e8dfcf"></i>人行道</span><span><i class="swatch" style="background:#6d9877"></i>中央分隔／綠植示意</span></div>
-<div class="note">資料查得信義路三段道路寬度為 40 m；信義路二段至三段的實際分配（車道寬、綠帶寬、人行道細項）尚未由本頁來源逐項確認，故先呈現概念剖面，不宣稱為正式竣工圖。</div>
-</section>
-<section class="section"><h2>02｜新生南路一段—二段</h2><p class="meta">道路總寬：47 m · 中央分隔型道路 · 斷面分項依公開道路資料整理</p>
-<div class="diagram"><svg viewBox="0 0 1200 340" role="img" aria-label="新生南路47公尺道路橫剖面">
-<text x="600" y="25" text-anchor="middle" font-size="17" fill="#385c49" font-weight="700">總寬 47 m</text>
-<line x1="40" y1="45" x2="1160" y2="45" stroke="#45554b" stroke-width="1.5"/><path d="M40 45l8 -4v8z M1160 45l-8 -4v8z" fill="#45554b"/>
-<g transform="translate(40,65)">
-<rect width="119.15" height="100" fill="#e8dfcf"/><rect x="119.15" width="166.8" height="100" fill="#626a70"/><rect x="285.95" width="83.4" height="100" fill="#4d5961"/><rect x="369.35" width="71.5" height="100" fill="#626a70"/><rect x="440.85" width="71.5" height="100" fill="#626a70"/><rect x="512.35" width="71.5" height="100" fill="#626a70"/><rect x="583.85" width="23.8" height="100" fill="#6d9877"/><rect x="607.65" width="71.5" height="100" fill="#626a70"/><rect x="679.15" width="71.5" height="100" fill="#626a70"/><rect x="750.65" width="83.4" height="100" fill="#4d5961"/><rect x="834.05" width="166.8" height="100" fill="#626a70"/><rect x="1000.85" width="119.15" height="100" fill="#e8dfcf"/>
-<g stroke="#f5f3ec" stroke-width="2" stroke-dasharray="10 7"><line x1="202" y1="5" x2="202" y2="95"/><line x1="332" y1="5" x2="332" y2="95"/><line x1="476" y1="5" x2="476" y2="95"/><line x1="643" y1="5" x2="643" y2="95"/><line x1="715" y1="5" x2="715" y2="95"/><line x1="792" y1="5" x2="792" y2="95"/><line x1="917" y1="5" x2="917" y2="95"/></g>
-<rect x="583.85" width="23.8" height="100" fill="#6d9877"/>
-<g font-size="11.5" text-anchor="middle" fill="#fff"><text x="202" y="45">車道 7</text><text x="327" y="45">公車 3.5</text><text x="405" y="45">車道 3</text><text x="477" y="45">車道 3</text><text x="548" y="45">車道 3</text><text x="643" y="45">車道 3</text><text x="715" y="45">車道 3</text><text x="792" y="45">公車 3.5</text><text x="917" y="45">車道 7</text></g>
-<g fill="#4b574e" font-size="13" text-anchor="middle"><text x="59" y="45">人行道</text><text x="1060" y="45">人行道</text></g>
-<g fill="#33433a" font-size="12.5" text-anchor="middle"><text x="59" y="125">5 m</text><text x="202" y="125">7 m</text><text x="327" y="125">3.5 m</text><text x="405" y="125">3 m</text><text x="477" y="125">3 m</text><text x="548" y="125">3 m</text><text x="596" y="125">1 m</text><text x="643" y="125">3 m</text><text x="715" y="125">3 m</text><text x="792" y="125">3.5 m</text><text x="917" y="125">7 m</text><text x="1060" y="125">5 m</text></g>
-</g>
-<text x="600" y="235" text-anchor="middle" font-size="15" fill="#59665d">西側 → 東側（斷面各分項寬度依資料列示）</text>
-<text x="600" y="265" text-anchor="middle" font-size="13" fill="#7a827d">中央 1 m 分隔島以綠色標示；圖中植栽圖示屬視覺示意。</text>
-</svg></div>
-<div class="legend"><span><i class="swatch" style="background:#626a70"></i>一般車道</span><span><i class="swatch" style="background:#4d5961"></i>公車相關車道</span><span><i class="swatch" style="background:#e8dfcf"></i>人行道</span><span><i class="swatch" style="background:#6d9877"></i>中央分隔島</span></div>
-<div class="note">官方文件所列分項加總為 47 m：5 + 7 + 3.5 + 3 + 3 + 3 + 1 + 3 + 3 + 3.5 + 7 + 5。車道標示採資料中的「車道／公車相關車道」描述；各車道現場用途仍可能因路段與方向而變動。</div>
-</section>
-<section class="section"><h2>資料來源與使用說明</h2><div class="sources">
-<ul><li><a href="https://data.taipei/dataset/detail?id=068be2c7-eea1-4303-91f8-fbf50c9b2aec" target="_blank" rel="noopener">臺北市道路寬度 SHP（臺北市政府都發局）</a>：依都市計畫與地籍標註道路寬度。</li>
-<li><a href="https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=5Lit5q2j5Y2A5a%2BM5rCP6Ieo5rKC6ZuG5ZCI5L2P5a6F5paw5bu65bel56iLLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMzkwL3JlbGZpbGUvNjUxMjMvOTA1MTIwNy9mMGY5OGQxOS0yMGJkLTRiZWQtYjRiNi00NDI0ZTk5MjY2YzAucGRm" target="_blank" rel="noopener">臺北市政府公開道路現況資料（新生南路一段 47 m 斷面相關資訊）</a>.</li>
-<li><a href="https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=NC7kv67mraPoqIjnlavmm7gucGRm&u=LzAwMS9VcGxvYWQvMzczL3JlbGZpbGUvMTg5NzAvOTA0MzI2Mi8xZWQ3NjU5Yi1iNmY4LTRhN2YtODc2OC04NzAyYWU4NDljMzUucGRm" target="_blank" rel="noopener">臺北市都市計畫資料：信義路三段道路寬度 40 m</a>.</li></ul>
-<p>本網頁為研究／簡報用剖面示意，不替代道路主管機關的設計圖、竣工圖或現地測量成果。</p>
-</div></section>
-</main><footer>Street cross-section concept · Dimensions in meters · Not an official engineering drawing</footer></body></html>
+<section class="section"><h2>01｜信義路二段－三段 <span class="tag">多位置剖面</span></h2><p class="meta">沿線地圖：切線 A–A′、B–B′、C–C′、D–D′；點選標籤可查看該處剖面。</p><div id="map-xinyi" class="map"></div>
+<div class="legend"><span><i class="swatch" style="background:#2f8b55"></i>剖面位置線</span><span><i class="swatch" style="background:#e6dfcf"></i>人行道</span><span><i class="swatch" style="background:#626a70"></i>車道</span><span><i class="swatch" style="background:#5d8e68"></i>植栽／分隔綠帶</span></div>
+<div id="cuts-xinyi" class="cutgrid"></div><div class="mapnote">本區切線是沿道路選取的示意採樣點，不是已測量的正式斷面。尺寸先以概念值展示；可用樹木查詢網站核對沿路樹籍、樹種與冠幅。</div></section>
+<section class="section"><h2>02｜新生南路一段－二段 <span class="tag">多位置剖面</span></h2><p class="meta">沿線地圖：切線 E–E′、F–F′、G–G′、H–H′；依道路綠帶差異逐處呈現。</p><div id="map-xinsheng" class="map"></div>
+<div class="legend"><span><i class="swatch" style="background:#2f8b55"></i>剖面位置線</span><span><i class="swatch" style="background:#e6dfcf"></i>人行道</span><span><i class="swatch" style="background:#626a70"></i>車道</span><span><i class="swatch" style="background:#5d8e68"></i>植栽／分隔綠帶</span></div>
+<div id="cuts-xinsheng" class="cutgrid"></div><div class="mapnote">此段剖面同樣為研究示意；不同路口、車道配置、樹穴與中央分隔植栽會有變化，正式寬度請對照道路主管機關圖說或現地測量。</div></section>
+<section class="section source"><h2>03｜樹木資料與圖面來源</h2><ul><li><a href="https://taipei-trees.org/" target="_blank" rel="noopener">台北市樹木查詢｜城市花曆、綠蔭散步、掃碼查樹</a>：可查行道樹／公園樹、路段、樹種、胸徑、樹高及冠幅，作為沿線植栽盤點參考。</li><li><a href="https://data.taipei/" target="_blank" rel="noopener">臺北市政府資料開放平台</a>：可進一步查詢道路、樹木與相關 GIS 資料。</li><li>底圖使用 OpenStreetMap 圖磚；地圖標示切線為本研究繪製的初步位置。</li></ul><p>重要：剖面圖中的植栽數量、樹冠大小及分項寬度為視覺化示意，不代表每個位置已完成實測。建議後續從樹木平台按路段篩選，匯出／整理實際樹籍，再逐段修正。</p></section>
+</main><footer>Urban street section mapping · A–A′ series · dimensions are schematic until verified</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const treeIcon=L.divIcon({className:"",html:'<div style="font-size:23px;text-shadow:0 1px 3px white">🌳</div>',iconSize:[24,24],iconAnchor:[12,12]});
+function makeMap(id,center,zoom,lines){const m=L.map(id).setView(center,zoom);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);lines.forEach((p,i)=>{const line=L.polyline(p.coords,{color:'#2f8b55',weight:4,opacity:.9}).addTo(m);L.marker(p.center,{icon:L.divIcon({className:'',html:'<div style="background:#fff;border:2px solid #426f50;border-radius:7px;padding:3px 7px;font-weight:800;color:#23432d;white-space:nowrap;box-shadow:0 1px 5px #0002">'+p.name+'</div>',iconSize:[64,25],iconAnchor:[32,12]})}).addTo(m).bindPopup('<b>'+p.name+'</b><br>剖面位置（概念採樣）');});return m;}
+function tree(x,y,r=18){return '<g><ellipse cx="'+x+'" cy="'+(y+22)+'" rx="'+(r*.7)+'" ry="4" fill="#b7c4b6" opacity=".45"/><rect x="'+(x-2.5)+'" y="'+(y+4)+'" width="5" height="20" rx="2" fill="#806349"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#6e9d72" stroke="#477b50" stroke-width="1.3"/><circle cx="'+(x-r*.35)+'" cy="'+(y-r*.22)+'" r="'+(r*.48)+'" fill="#8bb88b"/><circle cx="'+(x+r*.32)+'" cy="'+(y-r*.28)+'" r="'+(r*.52)+'" fill="#5d8f66"/></g>'}
+function sectionSvg(cfg){let W=680,H=260,scale=12,parts=cfg.parts, total=parts.reduce((a,b)=>a+b.w,0), actual=total*scale, start=(W-actual)/2, y=140;let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+cfg.name+'道路橫剖面示意"><text x="'+(W/2)+'" y="22" text-anchor="middle" font-size="15" fill="#355a43" font-weight="800">'+cfg.name+'　總寬概念 '+total+' m</text><line x1="'+start+'" y1="42" x2="'+(start+actual)+'" y2="42" stroke="#405347" stroke-width="1.5"/><path d="M'+start+' 42 l7 -4 v8 z M'+(start+actual)+' 42 l-7 -4 v8 z" fill="#405347"/>';
+let x=start;parts.forEach(p=>{let w=p.w*scale,fill=p.type==='road'?'#626a70':p.type==='green'?'#78a47a':'#e8dfcf';s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="48" fill="'+fill+'" stroke="#fff" stroke-width="1"/>';if(p.type==='road'){for(let k=1;k<p.lanes;k++)s+='<line x1="'+(x+w*k/p.lanes)+'" y1="'+(y+4)+'" x2="'+(x+w*k/p.lanes)+'" y2="'+(y+44)+'" stroke="#f8f7ed" stroke-dasharray="7 5" stroke-width="1.4"/>';s+='<text x="'+(x+w/2)+'" y="'+(y+28)+'" text-anchor="middle" font-size="12" fill="#fff">'+p.label+'</text>';}else{s+='<text x="'+(x+w/2)+'" y="'+(y+28)+'" text-anchor="middle" font-size="11" fill="#314337">'+p.label+'</text>';}x+=w;});
+let gx=start;parts.forEach(p=>{if(p.type==='green'){let num=Math.max(1,Math.round(p.w/1.6));for(let k=0;k<num;k++)s+=tree(gx+(p.w*scale)*(k+.5)/num,100,Math.min(21,13+p.w*1.2));}if(p.type==='walk'){let num=Math.max(1,Math.round(p.w/2.2));for(let k=0;k<num;k++)s+=tree(gx+(p.w*scale)*(k+.5)/num,102,17);}gx+=p.w*scale;});
+x=start;parts.forEach(p=>{let w=p.w*scale;s+='<text x="'+(x+w/2)+'" y="211" text-anchor="middle" font-size="12" fill="#34463a">'+p.w+' m</text>';x+=w;});s+='<text x="'+W/2+'" y="245" text-anchor="middle" font-size="11" fill="#718078">樹冠、樹幹與綠帶密度為圖示化呈現；需依樹籍資料／現場照片修正</text></svg>';return s;}
+function renderCuts(id,arr){document.getElementById(id).innerHTML=arr.map(c=>'<article class="cut"><h3>'+c.name+' <span class="tag">'+c.context+'</span></h3><p>'+c.note+'</p>'+sectionSvg(c)+'</article>').join('');}
+const xinyiLines=[{name:'A–A′',center:[25.0333,121.5275],coords:[[25.03315,121.5275],[25.03345,121.5275]]},{name:'B–B′',center:[25.0331,121.5350],coords:[[25.03295,121.535],[25.03325,121.535]]},{name:'C–C′',center:[25.0330,121.5425],coords:[[25.03285,121.5425],[25.03315,121.5425]]},{name:'D–D′',center:[25.0329,121.5490],coords:[[25.03275,121.549],[25.03305,121.549]]}];
+const xinshengLines=[{name:'E–E′',center:[25.0402,121.5320],coords:[[25.0402,121.5318],[25.0402,121.5322]]},{name:'F–F′',center:[25.0350,121.5320],coords:[[25.035,121.5318],[25.035,121.5322]]},{name:'G–G′',center:[25.0295,121.5320],coords:[[25.0295,121.5318],[25.0295,121.5322]]},{name:'H–H′',center:[25.0240,121.5320],coords:[[25.024,121.5318],[25.024,121.5322]]}];
+makeMap('map-xinyi',[25.0331,121.538],15,xinyiLines);makeMap('map-xinsheng',[25.032,121.532],14.7,xinshengLines);
+const xinyiCuts=xinyiLines.map((p,i)=>({name:p.name,context:['靠近路口','沿線中段','街廓段','接近端點'][i],note:'道路橫切採樣位置；植栽密度先以示意表示。',parts:[{w:4,type:'walk',label:'人行道'},{w:13,type:'road',lanes:3,label:'車道'},{w:2,type:'green',label:'綠植分隔'},{w:13,type:'road',lanes:3,label:'車道'},{w:4,type:'walk',label:'人行道'}]}));
+const xinshengCuts=xinshengLines.map((p,i)=>({name:p.name,context:['北端','北中段','南中段','南端'][i],note:'依路段環境變化的概念剖面；實際中央植栽寬度待核。',parts:[{w:5,type:'walk',label:'人行道／樹列'},{w:7,type:'road',lanes:2,label:'車道'},{w:3.5,type:'road',lanes:1,label:'公車／車道'},{w:6,type:'road',lanes:2,label:'車道'},{w:1.5,type:'green',label:'中央綠帶'},{w:6,type:'road',lanes:2,label:'車道'},{w:3.5,type:'road',lanes:1,label:'公車／車道'},{w:7,type:'road',lanes:2,label:'車道'},{w:5,type:'walk',label:'人行道／樹列'}]}));
+renderCuts('cuts-xinyi',xinyiCuts);renderCuts('cuts-xinsheng',xinshengCuts);
+</script></body></html>
