@@ -16,11 +16,19 @@ main{max-width:1250px;margin:26px auto;padding:0 16px}.section{background:var(--
 <section class="section"><h2>02｜新生南路一段－二段 <span class="tag">多位置剖面</span></h2><p class="meta">沿線地圖：切線 E–E′、F–F′、G–G′、H–H′；依道路綠帶差異逐處呈現。</p><div id="map-xinsheng" class="map"></div>
 <div class="legend"><span><i class="swatch" style="background:#2f8b55"></i>剖面位置線</span><span><i class="swatch" style="background:#e6dfcf"></i>人行道</span><span><i class="swatch" style="background:#626a70"></i>車道</span><span><i class="swatch" style="background:#5d8e68"></i>植栽／分隔綠帶</span></div>
 <div id="cuts-xinsheng" class="cutgrid"></div><div class="mapnote">此段剖面同樣為研究示意；不同路口、車道配置、樹穴與中央分隔植栽會有變化，正式寬度請對照道路主管機關圖說或現地測量。</div></section>
-<section class="section source"><h2>03｜樹木資料與圖面來源</h2><ul><li><a href="https://taipei-trees.org/" target="_blank" rel="noopener">台北市樹木查詢｜城市花曆、綠蔭散步、掃碼查樹</a>：可查行道樹／公園樹、路段、樹種、胸徑、樹高及冠幅，作為沿線植栽盤點參考。</li><li><a href="https://data.taipei/" target="_blank" rel="noopener">臺北市政府資料開放平台</a>：可進一步查詢道路、樹木與相關 GIS 資料。</li><li>底圖使用 OpenStreetMap 圖磚；地圖標示切線為本研究繪製的初步位置。</li></ul><p>重要：剖面圖中的植栽數量、樹冠大小及分項寬度為視覺化示意，不代表每個位置已完成實測。建議後續從樹木平台按路段篩選，匯出／整理實際樹籍，再逐段修正。</p></section>
+
+<section class="section"><h2>03｜官方樹籍逐株清單＋現場街景照片</h2>
+<p class="meta">以臺北市政府行道樹 CSV 官方開放資料載入，依道路欄位篩選，逐株列出樹籍編號、路段、樹種、胸徑、樹高、調查日期；地圖標記改用樹籍座標。</p>
+<div id="tree-status" class="mapnote">正在連線載入官方行道樹名冊…</div>
+<div id="tree-summary" class="legend"></div>
+<div style="overflow:auto"><table id="tree-table" style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:#eaf1e8"><th style="padding:8px">道路區段</th><th>樹籍編號</th><th>路段位置</th><th>樹種</th><th>胸徑</th><th>樹高</th><th>調查日期</th><th>現場影像</th></tr></thead><tbody></tbody></table></div>
+<p class="note">現場影像連結以各樹點座標開啟 Google Maps 街景（若該位置有街景涵蓋）；這不是我們自行拍攝的照片。樹木官方資料欄位未附逐株照片檔案，故以街景查看實景，照片年代與拍攝方向以街景服務顯示為準。</p>
+</section>
+<section class="section source"><h2>04｜資料來源</h2><ul><li><a href="https://data.taipei/dataset/detail?id=7a49d00c-a5ff-4a6b-be9e-aaa6dc1ff7e8" target="_blank" rel="noopener">臺北市行道樹及公園樹木分布圖（政府官方 CSV）</a></li><li><a href="https://taipei-trees.org/" target="_blank" rel="noopener">台北市樹木查詢平台</a>：提供樹籍查詢及市民樹木照片入口。</li></ul></section>\n<section class="section source"><h2>05｜原始圖面資料與說明</h2><ul><li><a href="https://taipei-trees.org/" target="_blank" rel="noopener">台北市樹木查詢｜城市花曆、綠蔭散步、掃碼查樹</a>：可查行道樹／公園樹、路段、樹種、胸徑、樹高及冠幅，作為沿線植栽盤點參考。</li><li><a href="https://data.taipei/" target="_blank" rel="noopener">臺北市政府資料開放平台</a>：可進一步查詢道路、樹木與相關 GIS 資料。</li><li>底圖使用 OpenStreetMap 圖磚；地圖標示切線為本研究繪製的初步位置。</li></ul><p>重要：剖面圖中的植栽數量、樹冠大小及分項寬度為視覺化示意，不代表每個位置已完成實測。建議後續從樹木平台按路段篩選，匯出／整理實際樹籍，再逐段修正。</p></section>
 </main><footer>Urban street section mapping · A–A′ series · dimensions are schematic until verified</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const treeIcon=L.divIcon({className:"",html:'<div style="font-size:23px;text-shadow:0 1px 3px white">🌳</div>',iconSize:[24,24],iconAnchor:[12,12]});
+const actualTreeLayer=L.layerGroup();\nconst treeIcon=L.divIcon({className:"",html:'<div style="font-size:23px;text-shadow:0 1px 3px white">🌳</div>',iconSize:[24,24],iconAnchor:[12,12]});
 function makeMap(id,center,zoom,lines){const m=L.map(id).setView(center,zoom);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);lines.forEach((p,i)=>{const line=L.polyline(p.coords,{color:'#2f8b55',weight:4,opacity:.9}).addTo(m);L.marker(p.center,{icon:L.divIcon({className:'',html:'<div style="background:#fff;border:2px solid #426f50;border-radius:7px;padding:3px 7px;font-weight:800;color:#23432d;white-space:nowrap;box-shadow:0 1px 5px #0002">'+p.name+'</div>',iconSize:[64,25],iconAnchor:[32,12]})}).addTo(m).bindPopup('<b>'+p.name+'</b><br>剖面位置（概念採樣）');});return m;}
 function tree(x,y,r=18){return '<g><ellipse cx="'+x+'" cy="'+(y+22)+'" rx="'+(r*.7)+'" ry="4" fill="#b7c4b6" opacity=".45"/><rect x="'+(x-2.5)+'" y="'+(y+4)+'" width="5" height="20" rx="2" fill="#806349"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#6e9d72" stroke="#477b50" stroke-width="1.3"/><circle cx="'+(x-r*.35)+'" cy="'+(y-r*.22)+'" r="'+(r*.48)+'" fill="#8bb88b"/><circle cx="'+(x+r*.32)+'" cy="'+(y-r*.28)+'" r="'+(r*.52)+'" fill="#5d8f66"/></g>'}
 function sectionSvg(cfg){let W=680,H=260,scale=12,parts=cfg.parts, total=parts.reduce((a,b)=>a+b.w,0), actual=total*scale, start=(W-actual)/2, y=140;let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+cfg.name+'道路橫剖面示意"><text x="'+(W/2)+'" y="22" text-anchor="middle" font-size="15" fill="#355a43" font-weight="800">'+cfg.name+'　總寬概念 '+total+' m</text><line x1="'+start+'" y1="42" x2="'+(start+actual)+'" y2="42" stroke="#405347" stroke-width="1.5"/><path d="M'+start+' 42 l7 -4 v8 z M'+(start+actual)+' 42 l-7 -4 v8 z" fill="#405347"/>';
@@ -28,10 +36,52 @@ let x=start;parts.forEach(p=>{let w=p.w*scale,fill=p.type==='road'?'#626a70':p.t
 let gx=start;parts.forEach(p=>{if(p.type==='green'){let num=Math.max(1,Math.round(p.w/1.6));for(let k=0;k<num;k++)s+=tree(gx+(p.w*scale)*(k+.5)/num,100,Math.min(21,13+p.w*1.2));}if(p.type==='walk'){let num=Math.max(1,Math.round(p.w/2.2));for(let k=0;k<num;k++)s+=tree(gx+(p.w*scale)*(k+.5)/num,102,17);}gx+=p.w*scale;});
 x=start;parts.forEach(p=>{let w=p.w*scale;s+='<text x="'+(x+w/2)+'" y="211" text-anchor="middle" font-size="12" fill="#34463a">'+p.w+' m</text>';x+=w;});s+='<text x="'+W/2+'" y="245" text-anchor="middle" font-size="11" fill="#718078">樹冠、樹幹與綠帶密度為圖示化呈現；需依樹籍資料／現場照片修正</text></svg>';return s;}
 function renderCuts(id,arr){document.getElementById(id).innerHTML=arr.map(c=>'<article class="cut"><h3>'+c.name+' <span class="tag">'+c.context+'</span></h3><p>'+c.note+'</p>'+sectionSvg(c)+'</article>').join('');}
-const xinyiLines=[{name:'A–A′',center:[25.0333,121.5275],coords:[[25.03315,121.5275],[25.03345,121.5275]]},{name:'B–B′',center:[25.0331,121.5350],coords:[[25.03295,121.535],[25.03325,121.535]]},{name:'C–C′',center:[25.0330,121.5425],coords:[[25.03285,121.5425],[25.03315,121.5425]]},{name:'D–D′',center:[25.0329,121.5490],coords:[[25.03275,121.549],[25.03305,121.549]]}];
+
+async function loadOfficialTrees(){
+ const status=document.getElementById('tree-status'), tbody=document.querySelector('#tree-table tbody'), summary=document.getElementById('tree-summary');
+ const csvUrl='https://tppkl.blob.core.windows.net/blobfs/TaipeiTree.csv';
+ try{
+  const resp=await fetch(csvUrl); if(!resp.ok)throw new Error('HTTP '+resp.status);
+  const csv=await resp.text(); const rows=parseCSV(csv); if(rows.length<2)throw new Error('CSV資料內容空白');
+  const headers=rows[0].map(h=>h.replace(/^\\uFEFF/,'').trim());
+  const col=(row,names)=>{for(const n of names){const i=headers.findIndex(h=>h.toLowerCase()===n.toLowerCase());if(i>=0)return (row[i]||'').trim();}return ''};
+  const routeDefs=[{label:'信義路二段－三段',keys:['信義路二段','信義路三段']},{label:'新生南路一段－二段',keys:['新生南路一段','新生南路二段']}];
+  const all=[];
+  for(const row of rows.slice(1)){
+   const region=col(row,['Region','路段位置']), remark=col(row,['RegionRemark','路段備註']), route=(region+' '+remark);
+   const group=routeDefs.find(g=>g.keys.some(k=>route.includes(k))); if(!group)continue;
+   const id=col(row,['TreeID','編號']), species=col(row,['TreeType','樹種']), dbh=col(row,['Diameter','樹胸徑']), height=col(row,['TreeHeight','樹高']), survey=col(row,['SurveyDate','調查日期']);
+   const x=parseFloat(col(row,['TWD97X'])), y=parseFloat(col(row,['TWD97Y'])); if(!Number.isFinite(x)||!Number.isFinite(y))continue;
+   const [lat,lon]=tm2ToWgs84(x,y);
+   all.push({group:group.label,id,region,remark,species,dbh,height,survey,lat,lon});
+  }
+  const maps=[window.streetMapXinyi,window.streetMapXinsheng];
+  all.forEach(t=>{const map=t.group.startsWith('信義')?maps[0]:maps[1]; if(!map)return;
+   const marker=L.circleMarker([t.lat,t.lon],{radius:5,weight:1,color:'#245a37',fillColor:'#55a66a',fillOpacity:.9}).addTo(map);
+   const streetview='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+t.lat+','+t.lon;
+   marker.bindPopup('<b>'+esc(t.species||'樹種未載')+'</b><br>樹籍：'+esc(t.id)+'<br>路段：'+esc(t.region)+'<br>胸徑：'+esc(t.dbh)+'<br>樹高：'+esc(t.height)+'<br><a target="_blank" rel="noopener" href="'+streetview+'">開啟此點街景照片</a>');
+  });
+  const count=routeDefs.map(g=>[g.label,all.filter(t=>t.group===g.label).length]);
+  summary.innerHTML=count.map(a=>'<span style="padding:7px 10px;background:#e8f2e7;border-radius:8px"><b>'+a[0]+'</b>：'+a[1]+' 株官方名冊紀錄</span>').join('');
+  tbody.innerHTML=all.map(t=>{const sv='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+t.lat+','+t.lon;return '<tr style="border-bottom:1px solid #e0e7df"><td style="padding:7px">'+esc(t.group)+'</td><td>'+esc(t.id)+'</td><td>'+esc(t.region+' '+t.remark)+'</td><td>'+esc(t.species)+'</td><td>'+esc(t.dbh)+'</td><td>'+esc(t.height)+'</td><td>'+esc(t.survey)+'</td><td><a target="_blank" rel="noopener" href="'+sv+'">查看街景</a></td></tr>';}).join('');
+  status.textContent='官方名冊已載入。清單為符合路段文字的逐株紀錄，共 '+all.length+' 株；地圖綠點為 CSV 座標轉換後的樹籍位置。';
+ }catch(e){status.innerHTML='官方 CSV 暫時無法由瀏覽器連線讀取（可能是跨網域 CORS 或資料端連線限制）。<br>資料下載來源：<a target="_blank" rel="noopener" href="https://data.taipei/dataset/detail?id=7a49d00c-a5ff-4a6b-be9e-aaa6dc1ff7e8">臺北市政府資料大平台</a>。錯誤：'+esc(e.message)+'。目前頁面不會把示意植栽冒充官方實測。';}
+}
+function parseCSV(text){let rows=[],row=[],field='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(q&&text[i+1]==='"'){field+='"';i++;}else q=!q;}else if(c===','&&!q){row.push(field);field='';}else if((c==='\\n'||c==='\\r')&&!q){if(c==='\\r'&&text[i+1]==='\\n')i++;row.push(field);if(row.some(v=>v.trim()))rows.push(row);row=[];field='';}else field+=c;}row.push(field);if(row.some(v=>v.trim()))rows.push(row);return rows;}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+// Inverse TM2 projection for Taiwan (TWD97, central meridian 121°E, scale 0.9999, false easting 250000).
+function tm2ToWgs84(E,N){const a=6378137, f=1/298.257222101, k0=.9999, e2=f*(2-f), ep2=e2/(1-e2), x=E-250000, y=N;
+ const M=y/k0, mu=M/(a*(1-e2/4-3*e2*e2/64-5*e2*e2*e2/256));
+ const e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));
+ const p1=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1**2/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu)+(1097*e1**4/512)*Math.sin(8*mu);
+ const C1=ep2*Math.cos(p1)**2,T1=Math.tan(p1)**2,N1=a/Math.sqrt(1-e2*Math.sin(p1)**2),R1=a*(1-e2)/(1-e2*Math.sin(p1)**2)**1.5,D=x/(N1*k0);
+ const lat=p1-(N1*Math.tan(p1)/R1)*(D**2/2-(5+3*T1+10*C1-4*C1**2-9*ep2)*D**4/24+(61+90*T1+298*C1+45*T1**2-252*ep2-3*C1**2)*D**6/720);
+ const lon=(121*Math.PI/180)+(D-(1+2*T1+C1)*D**3/6+(5-2*C1+28*T1-3*C1**2+8*ep2+24*T1**2)*D**5/120)/Math.cos(p1);
+ return [lat*180/Math.PI,lon*180/Math.PI];}
+\nconst xinyiLines=[{name:'A–A′',center:[25.0333,121.5275],coords:[[25.03315,121.5275],[25.03345,121.5275]]},{name:'B–B′',center:[25.0331,121.5350],coords:[[25.03295,121.535],[25.03325,121.535]]},{name:'C–C′',center:[25.0330,121.5425],coords:[[25.03285,121.5425],[25.03315,121.5425]]},{name:'D–D′',center:[25.0329,121.5490],coords:[[25.03275,121.549],[25.03305,121.549]]}];
 const xinshengLines=[{name:'E–E′',center:[25.0402,121.5320],coords:[[25.0402,121.5318],[25.0402,121.5322]]},{name:'F–F′',center:[25.0350,121.5320],coords:[[25.035,121.5318],[25.035,121.5322]]},{name:'G–G′',center:[25.0295,121.5320],coords:[[25.0295,121.5318],[25.0295,121.5322]]},{name:'H–H′',center:[25.0240,121.5320],coords:[[25.024,121.5318],[25.024,121.5322]]}];
-makeMap('map-xinyi',[25.0331,121.538],15,xinyiLines);makeMap('map-xinsheng',[25.032,121.532],14.7,xinshengLines);
+window.streetMapXinyi=makeMap('map-xinyi',[25.0331,121.538],15,xinyiLines);window.streetMapXinsheng=makeMap('map-xinsheng',[25.032,121.532],14.7,xinshengLines);
 const xinyiCuts=xinyiLines.map((p,i)=>({name:p.name,context:['靠近路口','沿線中段','街廓段','接近端點'][i],note:'道路橫切採樣位置；植栽密度先以示意表示。',parts:[{w:4,type:'walk',label:'人行道'},{w:13,type:'road',lanes:3,label:'車道'},{w:2,type:'green',label:'綠植分隔'},{w:13,type:'road',lanes:3,label:'車道'},{w:4,type:'walk',label:'人行道'}]}));
 const xinshengCuts=xinshengLines.map((p,i)=>({name:p.name,context:['北端','北中段','南中段','南端'][i],note:'依路段環境變化的概念剖面；實際中央植栽寬度待核。',parts:[{w:5,type:'walk',label:'人行道／樹列'},{w:7,type:'road',lanes:2,label:'車道'},{w:3.5,type:'road',lanes:1,label:'公車／車道'},{w:6,type:'road',lanes:2,label:'車道'},{w:1.5,type:'green',label:'中央綠帶'},{w:6,type:'road',lanes:2,label:'車道'},{w:3.5,type:'road',lanes:1,label:'公車／車道'},{w:7,type:'road',lanes:2,label:'車道'},{w:5,type:'walk',label:'人行道／樹列'}]}));
-renderCuts('cuts-xinyi',xinyiCuts);renderCuts('cuts-xinsheng',xinshengCuts);
+renderCuts('cuts-xinyi',xinyiCuts);renderCuts('cuts-xinsheng',xinshengCuts);loadOfficialTrees();
 </script></body></html>
