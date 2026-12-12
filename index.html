@@ -90,12 +90,34 @@ const xinshengCuts=xinshengLines.map((p,i)=>({name:p.name,context:['北端','北
 renderCuts('cuts-xinyi',xinyiCuts);renderCuts('cuts-xinsheng',xinshengCuts);
 // Comparative cross-section illustrations: original vs. proposed green-street redesign.
 function comparisonSvg(title,parts,treeNames){
- const W=760, scale=13, total=parts.reduce((sum,p)=>sum+p.w,0), left=(W-total*scale)/2, ground=145;
- let s='<svg viewBox="0 0 '+W+' 285" role="img" aria-label="'+title+'"><text x="380" y="22" text-anchor="middle" font-size="16" font-weight="800" fill="#355a43">'+title+'｜總寬 '+total.toFixed(1)+' m</text><line x1="'+left+'" y1="40" x2="'+(left+total*scale)+'" y2="40" stroke="#45574a" stroke-width="1.5"/><path d="M'+left+' 40 l7 -4 v8 z M'+(left+total*scale)+' 40 l-7 -4 v8 z" fill="#45574a"/>';
+ const W=760, scale=13, total=parts.reduce((sum,p)=>sum+p.w,0), left=(W-total*scale)/2, ground=150;
+ let s='<svg viewBox="0 0 '+W+' 300" role="img" aria-label="'+title+'"><defs><pattern id="asphalt" width="18" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".7" fill="#aeb4b7" opacity=".45"/><circle cx="13" cy="9" r=".6" fill="#aeb4b7" opacity=".35"/></pattern><pattern id="paving" width="22" height="18" patternUnits="userSpaceOnUse"><path d="M22 0H0V18" fill="none" stroke="#c7bdad" stroke-width=".8"/></pattern></defs><rect x="0" y="0" width="'+W+'" height="300" fill="#f7faf7"/><text x="380" y="22" text-anchor="middle" font-size="16" font-weight="800" fill="#355a43">'+title+'｜總寬 '+total.toFixed(1)+' m</text><line x1="'+left+'" y1="40" x2="'+(left+total*scale)+'" y2="40" stroke="#45574a" stroke-width="1.5"/><path d="M'+left+' 40 l7 -4 v8 z M'+(left+total*scale)+' 40 l-7 -4 v8 z" fill="#45574a"/>';
  let x=left;
- parts.forEach(p=>{const w=p.w*scale,fill=p.kind==='road'?'#626a70':p.kind==='green'?'#6f9e73':'#e8dfcf';s+='<rect x="'+x+'" y="'+ground+'" width="'+w+'" height="50" fill="'+fill+'" stroke="#fff" stroke-width="1.5"/>';if(p.kind==='road'){for(let i=1;i<p.lanes;i++)s+='<line x1="'+(x+w*i/p.lanes)+'" y1="'+(ground+3)+'" x2="'+(x+w*i/p.lanes)+'" y2="'+(ground+47)+'" stroke="#fff" stroke-dasharray="8 5" stroke-width="1.3"/>';s+='<text x="'+(x+w/2)+'" y="'+(ground+18)+'" text-anchor="middle" font-size="10" fill="#fff">'+p.label+'</text>';}else{s+='<text x="'+(x+w/2)+'" y="'+(ground+29)+'" text-anchor="middle" font-size="10" fill="#263b2d">'+p.label+'</text>';}s+='<text x="'+(x+w/2)+'" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#35483a">'+p.w.toFixed(1)+' m</text>';x+=w;});
- let tx=left;parts.forEach(p=>{if(p.kind==='green'||p.kind==='walktree'){const n=Math.max(1,Math.floor(p.w/2.2));for(let j=0;j<n;j++){const cx=tx+p.w*scale*(j+.5)/n,cy=95,rad=p.kind==='green'?19:16,name=treeNames[(j+Math.round(tx))%treeNames.length];s+='<rect x="'+(cx-2.5)+'" y="'+(cy+8)+'" width="5" height="43" fill="#806349"/><circle cx="'+cx+'" cy="'+cy+'" r="'+rad+'" fill="#6e9d72" stroke="#477b50"/><rect x="'+(cx-32)+'" y="'+(cy-rad-17)+'" width="64" height="14" rx="3" fill="#fff" stroke="#5d8e68"/><text x="'+cx+'" y="'+(cy-rad-7)+'" text-anchor="middle" font-size="8.5" fill="#2d5637" font-weight="700">'+name+'</text>';}}tx+=p.w*scale;});
- s+='<text x="380" y="260" text-anchor="middle" font-size="11" fill="#65716a">概念剖面；寬度與樹種配置需實測及圖說核對</text></svg>';return s;
+ parts.forEach(p=>{const w=p.w*scale;
+ if(p.kind==='road'){
+  s+='<rect x="'+x+'" y="'+ground+'" width="'+w+'" height="58" fill="#454c51"/><rect x="'+x+'" y="'+ground+'" width="'+w+'" height="58" fill="url(#asphalt)"/>';
+  for(let i=1;i<p.lanes;i++)s+='<line x1="'+(x+w*i/p.lanes)+'" y1="'+(ground+5)+'" x2="'+(x+w*i/p.lanes)+'" y2="'+(ground+53)+'" stroke="#f5f0d9" stroke-dasharray="10 7" stroke-width="1.8"/>';
+  s+='<text x="'+(x+w/2)+'" y="'+(ground+17)+'" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">'+p.label+'</text>';
+  if(w>70){const cx=x+w*.52;s+='<g transform="translate('+cx+','+(ground+34)+')"><path d="M-24 5 L-20-7 Q-17-13-8-13 H9 Q16-12 20-5 L25 2 V8 H-25Z" fill="#d9e4e7" stroke="#26363c" stroke-width="1.3"/><path d="M-13-10 H-2 V-2 H-18Z M2-10 H10 L17-2 H2Z" fill="#78949e"/><circle cx="-15" cy="8" r="5" fill="#20272a" stroke="#bbc3c5" stroke-width="1.5"/><circle cx="15" cy="8" r="5" fill="#20272a" stroke="#bbc3c5" stroke-width="1.5"/></g>';}
+ }else{
+  const fill=p.kind==='green'?'#8eaa79':'#d8d0c2';s+='<rect x="'+x+'" y="'+ground+'" width="'+w+'" height="58" fill="'+fill+'" stroke="#fff" stroke-width="1"/>';
+  if(p.kind==='walktree')s+='<rect x="'+x+'" y="'+ground+'" width="'+w+'" height="58" fill="url(#paving)"/>';
+  s+='<text x="'+(x+w/2)+'" y="'+(ground+44)+'" text-anchor="middle" font-size="9.5" fill="#263b2d" font-weight="700">'+p.label+'</text>';
+  s+='<path d="M'+x+' '+ground+' h'+w+'" stroke="#b4b8b3" stroke-width="3"/>';
+ }
+ s+='<text x="'+(x+w/2)+'" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#35483a">'+p.w.toFixed(1)+' m</text>';x+=w;});
+ // More natural tree crowns: layered, irregular foliage clusters, visible trunk and branches.
+ let tx=left;parts.forEach((p,pi)=>{if(p.kind==='green'||p.kind==='walktree'){
+  const n=Math.max(1,Math.floor(p.w/2.6));
+  for(let j=0;j<n;j++){const cx=tx+p.w*scale*(j+.5)/n,cy=102,rad=p.kind==='green'?22:18,name=treeNames[(j+pi)%treeNames.length];
+   s+='<g><path d="M'+cx+' '+(cy+rad+34)+' L'+cx+' '+(cy+5)+' M'+cx+' '+(cy+20)+' l-9 -12 M'+cx+' '+(cy+14)+' l10 -13" stroke="#79583d" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M'+(cx-5)+' '+(cy+rad+34)+' q5 -4 10 0" stroke="#79583d" stroke-width="2" fill="none"/>';
+   const cl=[[0,0,rad],[ -rad*.62,-rad*.24,rad*.64],[rad*.62,-rad*.28,rad*.68],[-rad*.25,rad*.45,rad*.7],[rad*.35,rad*.42,rad*.66],[0,-rad*.62,rad*.62]];
+   cl.forEach((q,k)=>s+='<circle cx="'+(cx+q[0])+'" cy="'+(cy+q[1])+'" r="'+q[2]+'" fill="'+(['#6f9e68','#82ad73','#5e8d5c','#79a96a','#65965f','#8ab77b'][k])+'" stroke="#4d794e" stroke-width=".8"/>');
+   s+='<rect x="'+(cx-35)+'" y="'+(cy-rad-31)+'" width="70" height="15" rx="4" fill="#fff" stroke="#5d8e68"/><text x="'+cx+'" y="'+(cy-rad-20)+'" text-anchor="middle" font-size="8.5" fill="#2d5637" font-weight="700">'+name+'</text></g>';
+  }
+ }tx+=p.w*scale;});
+ // Ground cut and dimension baseline
+ s+='<line x1="'+left+'" y1="209" x2="'+(left+total*scale)+'" y2="209" stroke="#7e8c80" stroke-width="1.2"/><text x="380" y="270" text-anchor="middle" font-size="11" fill="#65716a">立面化道路橫剖面示意｜樹冠、車輛、鋪面與路緣細節為視覺化表現</text><text x="380" y="287" text-anchor="middle" font-size="10" fill="#65716a">尺寸仍需現地量測／道路工程圖說校核</text></svg>';return s;
 }
 const comparisons=[
 {name:'信義路二－三段｜原道路',parts:[{w:4,kind:'walktree',label:'人行道／樹列'},{w:13,kind:'road',lanes:3,label:'3車道'},{w:2,kind:'green',label:'中央植栽帶'},{w:13,kind:'road',lanes:3,label:'3車道'},{w:4,kind:'walktree',label:'人行道／樹列'}],trees:['光蠟樹','楓香','臺灣欒樹']},
